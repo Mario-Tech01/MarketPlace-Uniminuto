@@ -54,7 +54,7 @@ class usuarios extends Migration
             ]
         ]);
             $this->forge->addKey('u_id', true);
-            $this->forge->addForeignKey('rol_id', 'roles', 'id', 'CASCADE'); // Clave foránea
+            $this->forge->addForeignKey('rol_id', 'roles', 'id', 'CASCADE', 'CASCADE', 'fk_rolId');
             $this->forge->createTable('usuarios', true);
     }
 
