@@ -28,7 +28,7 @@ class Database extends Config
         'DSN'          => '',
         'hostname'     => 'localhost',
         'username'     => '',
-        'password'     => '',
+        'password'     => 'Msvs75/b',
         'database'     => '',
         'DBDriver'     => 'MySQLi',
         'DBPrefix'     => '',

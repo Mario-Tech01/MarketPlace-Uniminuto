@@ -12,7 +12,7 @@ class Valoracion extends Migration
             'id' => [
                 'type' => 'int',
                 'constraint' => 255,
-                'unsigned' => true,
+                'unsigned' => true, //No acepta valores negativos
                 'auto_increment' => true
             ],
             'descripcion' => [
