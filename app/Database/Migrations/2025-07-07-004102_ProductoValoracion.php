@@ -17,6 +17,8 @@ class ProductoValoracion extends Migration
             'fecha_modificacion' => ['type' => 'datetime', 'null' => true],
         ]);
         $this->forge->addKey('id', true);
+        $this->forge->addForeignKey('valoracion_id', 'valoracion', 'id', 'CASCADE', 'CASCADE', 'fk_producto_valoracion_valoraciones');
+        $this->forge->addForeignKey('producto_id', 'productos', 'id', 'CASCADE', 'CASCADE', 'fk_producto_valoracion_productos');
         $this->forge->createTable('producto_valoracion', true);
     }
 
