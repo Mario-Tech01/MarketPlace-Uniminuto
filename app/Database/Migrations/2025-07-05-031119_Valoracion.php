@@ -4,11 +4,11 @@ namespace App\Database\Migrations;
 
 use CodeIgniter\Database\Migration;
 
-class Valoracion extends Migration
+class Valoracion extends Migration // Migración # 1 Tabla Valoracion
 {
     public function up()
     {
-        //
+        // creación de la tabla valoracion
         $this->forge->addField([
             'id' => ['type' => 'int' , 'contraint' => 255, 'unsigned' => true, 'auto_increment' => true],
             'descripcion' => ['type' => 'text', 'null' => true],
@@ -22,7 +22,7 @@ class Valoracion extends Migration
 
     public function down()
     {
-        //
+        //  eliminación de la tabla valoracion
         $this->forge->dropTable('valoracion', true);
     }
 }

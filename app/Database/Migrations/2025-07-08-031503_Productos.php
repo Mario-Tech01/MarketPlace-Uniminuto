@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Database\Migrations;
+
+use CodeIgniter\Database\Migration;
+
+class Productos extends Migration // Migración # 6 Tabla Productos
+{
+    public function up()
+    {
+        // creación de la tabla productos
+        $this->forge->addField([
+            'id' =>                 ['type' => 'int' , 'contraint' => 255, 'unsigned' => true, 'auto_increment' => true],
+            'nombre' =>             ['type' => 'varchar', 'null' => true], 
+            'descripcion' =>        ['type' => 'text', 'null' => true],
+            'precio_venta' =>       ['type' => 'float', 'constraint' => 20, 'null' => true], // precio del producto
+            'fecha_creacion' =>     ['type' => 'datetime', 'null' => true],
+            'fecha_modificacion' => ['type' => 'datetime', 'null' => true],
+            'usuario_id' =>         ['type' => 'int', 'constraint' => 255, 'unsigned' => true, 'null' => true], // llave foránea para relacionar con la tabla usuarios
+            'categoria_id' =>       ['type' => 'int', 'constraint' => 255, 'unsigned' => true, 'null' => true], // llave foránea para relacionar con la tabla categorias
+        ]);
+        $this->forge->addKey('id', true);
+        $this->forge->createTable('productos', true);
+        //$this->forge->addForeignKey('usuario_id', 'usuarios', 'id', 'CASCADE', 'SET NULL');  
+        $this->forge->addForeignKey('usuario_id', 'usuarios', 'id'); // llave foránea para relacionar con la tabla usuarios
+        $this->forge->addForeignKey('categoria_id', 'categorias', 'id'); // llave foránea para relacionar con la tabla categorias
+    }
+
+    public function down()
+    {
+        // eliminación de la tabla productos
+        $this->forge->dropTable('productos', true);
+    }
+}
