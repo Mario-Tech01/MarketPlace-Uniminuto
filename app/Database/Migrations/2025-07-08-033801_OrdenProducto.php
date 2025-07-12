@@ -10,7 +10,7 @@ class OrdenProducto extends Migration  // Migración # 9 Tabla OrdenProducto
     {
         // creación de la tabla OrdenProducto
         $this->forge->addField([
-            'id' =>                 ['type' => 'int' , 'contraint' => 255, 'unsigned' => true, 'auto_increment' => true],
+            'id' =>                 ['type' => 'int' , 'constraint' => 255, 'unsigned' => true, 'auto_increment' => true],
             'cantidad' =>           ['type' => 'int', 'constraint' => 11, 'null' => false],
             'precio' =>             ['type' => 'float', 'constraint' => 20, 'null' => false],
             'precio_total' =>       ['type' => 'float', 'constraint' => 20, 'null' => false],
@@ -20,9 +20,9 @@ class OrdenProducto extends Migration  // Migración # 9 Tabla OrdenProducto
             'producto_id' =>        ['type' => 'int', 'constraint' => 255, 'unsigned' => true, 'null' => true], // llave foránea para relacionar con la tabla productos
         ]);
         $this->forge->addKey('id', true);
+        $this->forge->addForeignKey('orden_id', 'ordenes', 'id', 'CASCADE','CASCADE','fk_ordenproducto_ordenes'); // llave foránea para relacionar con la tabla ordenes
+        $this->forge->addForeignKey('producto_id', 'productos', 'id', 'CASCADE','CASCADE','fk_ordenproducto_productos'); // llave foránea para relacionar con la tabla productos
         $this->forge->createTable('ordenProducto', true);
-        $this->forge->addForeignKey('orden_id', 'ordenes', 'id'); // llave foránea para relacionar con la tabla ordenes
-        $this->forge->addForeignKey('producto_id', 'productos', 'id'); // llave foránea para relacionar con la tabla productos
     }
 
     public function down()

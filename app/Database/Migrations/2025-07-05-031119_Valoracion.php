@@ -10,10 +10,10 @@ class Valoracion extends Migration // Migración # 1 Tabla Valoracion
     {
         // creación de la tabla valoracion
         $this->forge->addField([
-            'id' => ['type' => 'int' , 'contraint' => 255, 'unsigned' => true, 'auto_increment' => true],
-            'descripcion' => ['type' => 'text', 'null' => true],
-            'valor' => ['type' => 'enum', 'constraint' => ['1', '2', '3', '4', '5'], 'default' => '1'],
-            'fecha_creacion' => ['type' => 'datetime', 'null' => true],
+            'id' =>                 ['type' => 'int' , 'constraint' => 255, 'unsigned' => true, 'auto_increment' => true],
+            'descripcion' =>        ['type' => 'text', 'null' => true],
+            'valor' =>              ['type' => 'enum', 'constraint' => ['1', '2', '3', '4', '5'], 'default' => '1'],
+            'fecha_creacion' =>     ['type' => 'datetime', 'null' => true],
             'fecha_modificacion' => ['type' => 'datetime', 'null' => true]
         ]);
         $this->forge->addKey('id', true);

@@ -10,7 +10,7 @@ class Categorias extends Migration // Migración # 5 Tabla Categorias
     {
         // creación de la tabla categorias
         $this->forge->addField([
-            'id' =>                 ['type' => 'int' , 'contraint' => 255, 'unsigned' => true, 'auto_increment' => true],
+            'id' =>                 ['type' => 'int' , 'constraint' => 255, 'unsigned' => true, 'auto_increment' => true],
             'nombre' =>             ['type' => 'varchar', 'constraint' => 100, 'null' => false],
             'fecha_creacion' =>     ['type' => 'datetime', 'null' => true],
             'fecha_modificacion' => ['type' => 'datetime', 'null' => true],
