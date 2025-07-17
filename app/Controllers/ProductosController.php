@@ -18,7 +18,7 @@ class ProductosController extends BaseController
     public function index()
     {
         //
-        $$productos = $this->productosModel->select('*')->findAll();
+        $productos = $this->productosModel->select('*')->findAll();
         
         $data=[
             'productos'=> $productos,
