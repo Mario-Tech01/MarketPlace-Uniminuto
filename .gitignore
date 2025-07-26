@@ -125,4 +125,8 @@ _modules/*
 /results/
 /phpunit*.xml
 
+<<<<<<< HEAD
+/writable 
+=======
 /writable
+>>>>>>> c4df8ad68c5d1b3e53a5760c304e361f2276d020
