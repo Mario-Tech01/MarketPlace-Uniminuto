@@ -12,7 +12,7 @@ class UsuariosModel extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['nombre_completo', 'correo', 'contrasena', 'telefono', 'fecha_nacimiento', 'estado', 'fecha_creacion', 'fecha_modificacion', 'rol_id'];
+    protected $allowedFields    = ['name', 'correo', 'contrasena', 'telefono', 'fecha_nacimiento', 'estado', 'fecha_creacion', 'fecha_modificacion', 'rol_id'];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;
