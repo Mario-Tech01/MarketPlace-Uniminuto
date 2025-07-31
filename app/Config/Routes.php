@@ -4,6 +4,7 @@ use App\Controllers\Home;
 use App\Controllers\Usuarios\UsuariosController;
 use App\Controllers\Roles\RolesController;
 use App\Controllers\Valoraciones\ValoracionesController;
+use App\Controllers\ProductosController;
 use CodeIgniter\Router\RouteCollection;
 
 
@@ -33,4 +34,7 @@ $routes->post('actualizar-rol/(:alphanum)', [[RolesController::class, 'actualiza
 $routes->get('eliminar-rol/(:alphanum)', [[RolesController::class, 'eliminar'],'$1']);
 
 //Rutas para el controlador de valoraciones
-$routes->get('valoraciones', [ValoracionesController::class, 'index']);
+$routes->get ('valoraciones', [ValoracionesController::class, 'index']);
+
+// Rutas para el controlador de productos
+$routes->get ('productos', [ProductosController::class, 'index'],);

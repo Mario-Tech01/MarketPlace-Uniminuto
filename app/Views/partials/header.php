@@ -218,7 +218,7 @@
             <li class="menu-item hidden"><a href="<?= route_to('roles')?>">Roles</a></li>
             <li class="menu-item hidden"><a href="#">Categorias</a></li>
             <li class="menu-item hidden"><a href="#">Usuarios</a></li>
-            <li class="menu-item hidden"><a href="#">Productos</a></li>
+            <li class="menu-item hidden"><a href="<?= route_to('productos')?>">Productos</a></li>
             <li class="menu-item hidden"><a href="#">Órdenes</a></li>
         </ul>
     </div>

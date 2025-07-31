@@ -23,6 +23,6 @@ class ValoracionesController extends BaseController
             'valoraciones' => $valoraciones,
             'titulo' => 'Valoraciones',
         ];
-        return view('home/ValoracionesView', $data);
+        return view('Valoraciones/ValoracionesView', $data);
     }
 }
