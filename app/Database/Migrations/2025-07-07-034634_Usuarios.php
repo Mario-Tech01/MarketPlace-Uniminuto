@@ -11,8 +11,6 @@ class Usuarios extends Migration // Migración # 3 Tabla Usuarios
         // creación de la tabla usuarios
         $this->forge->addField([
             'id' =>                 ['type' => 'int' , 'constraint' => 255, 'unsigned' => true, 'auto_increment' => true],
-            'nombre' =>             ['type' => 'varchar', 'constraint' => 100, 'null' => false],
-
             'nombre_completo' =>    ['type' => 'varchar', 'constraint' => 255, 'null' => true], 
             'correo' =>             ['type' => 'varchar', 'constraint' => 255, 'null' => true],
             'contrasena' =>         ['type' => 'varchar', 'constraint' => 255, 'null' => true],
