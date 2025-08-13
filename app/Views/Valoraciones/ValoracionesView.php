@@ -1,10 +1,49 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= 'Valoraciones' ?></title>
+<?= view('partials/header'); ?>
 
-    <h1><?= 'Valoraciones'?></h1>
+  <section class="border-right-2 border-left-2">
+    
+    <?php if (empty($valoraciones)) { ?>
+      <h1 class="alert alert-warning" role="alert">
+        No hay valoraciones creadas.
+      </h1>
+    <?php } else { ?>
 
-    <form method=""
+    <?php if (isset($mensaje)) { ?>
+      <div class="alert alert-<?= $alerta ?> alert-dismissible fade show" role="alert">
+        <strong><?= $mensaje ?></strong>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    <?php } else {
+      $mensaje = '';  
+    } ?>
+    <?php } ?>  
+
+    <table class=table>
+      <thead>
+        <tr>
+          <th scope="col">#id</th>
+          <th scope="col">Descripción</th>
+          <th scope="col">Valor</th>
+          <th scope="col">Fecha Creación</th>
+          <th scope="col">Fecha Actualización</th>
+          <th scope="col">Acciones</th>
+        </tr>
+      </thead>
+        <?php foreach ($valoraciones as $valoracion) { ?>
+          <tbody>
+            <tr>
+              <th scope="row"><?= $valoracion['id'] ?></th>
+              <td><?= $valoracion['descripcion'] ?></td>
+              <td><?= $valoracion['valor'] ?></td>
+              <td><?= $valoracion['fecha_creacion'] ?></td>
+              <td><?= $valoracion['fecha_modificacion'] ?></td>
+              <td>
+                  <a class="btn btn-warning" href="actualizar-valoracion/<?= $valoracion['id'] ?>" type="button" name="">Editar</a>
+                  <a class="btn btn-danger" href="eliminar-valoracion/<?= $valoracion['id'] ?>" type="button" name="">Eliminar</a>
+              </td>
+            </tr>
+          </tbody>
+        <?php } ?>
+    </table>
+  </section>
+<?= view('partials/footer'); ?>

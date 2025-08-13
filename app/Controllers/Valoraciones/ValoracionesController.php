@@ -20,8 +20,9 @@ class ValoracionesController extends BaseController
         $valoraciones = $this->valoracionesModel->select('*')->findAll();
 
         $data = [
-            'valoraciones' => $valoraciones,
             'titulo' => 'Valoraciones',
+            'descripcion' => 'Lista de valoraciones de productos',
+            'valoraciones' => $valoraciones,            
         ];
         return view('Valoraciones/ValoracionesView', $data);
     }

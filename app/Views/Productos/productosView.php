@@ -1,9 +1,5 @@
 <?= view('partials/header'); ?>
 
-<?php 
-//var_dump($productos);
-?>
-
 <section class="border-right-2 border-left-2">
   <div class="d-grid gap-2 col-6 mx-auto">
     <a class="btn btn-primary" href="<?= route_to('registro-producto') ?>" type="button" name="">Nuevo producto</a>
@@ -48,12 +44,14 @@
             <td><?= $producto['descripcion'] ?></td>
             <td><?= $producto['precio_venta'] ?></td>
             <td><?= $producto['categoria_id'] ?></td>
-            <td><?= $producto['u_id'] ?></td>
+            <td><?= $producto['usuario_id'] ?></td>
             <td><?= $producto['fecha_creacion'] ?></td>
-            <td><?= $producto['fecha_actualizacion'] ?></td>
+            <td><?= $producto['fecha_modificacion'] ?></td>
             <td>
                 <a class="btn btn-warning" href="actualizar-producto/<?= $producto['id'] ?>" type="button" name="">Editar</a>
+                <a class="btn btn-secondary" href="valorar-producto/<?= $producto['id'] ?>" type="button" name="">Valorar</a>
                 <a class="btn btn-danger" href="eliminar-producto/<?= $producto['id'] ?>" type="button" name="">Eliminar</a>
+                
             </td>
           </tr>
         </tbody>
