@@ -11,11 +11,18 @@ class ValoracionProductoController extends BaseController
     // Instancia del modelo de valoraciones de productos
     private $valoracionProductoModel;
 
+    // Instancia de la base de datos
+    protected $db;
+
     // Constructor para cargar el modelo de valoraciones de productos
     public function __construct()
     {
         $this->valoracionProductoModel = new ValoracionProductoModel();
+        $this->db = \Config\Database::connect();
+   
     }
+
+
     public function index()
     {
         // Obtener todas las valoraciones de productos
@@ -29,9 +36,33 @@ class ValoracionProductoController extends BaseController
         return view('Valoraciones/ValoracionesDeProductosView', $data);
     }
 
+    
+    public function obtenerValoracionesConProductos($productoId = null)
+    {
+        //Esta es la manera correcta de usar el Query Builder de CodeIgniter para obtener las valoraciones de productos con sus descripciones
+        //Se utiliza el método select para especificar las columnas que se desean obtener
+        //Se utiliza el método join para unir las tablas de valoraciones y productos
+        //Se utiliza el método get para ejecutar la consulta y obtener los resultados
+        //Se utiliza getResultArray() para obtener los resultados como un array asociativo
+        //Se retorna el resultado de la consulta
+        //Nota: Asegúrate de que las tablas y columnas existen en tu base de datos y que los nombres son correctos
+        $builder = $this->db->table('producto_valoracion')
+            ->select('producto_valoracion.*, productos.nombre as producto_nombre, valoracion.*, valoracion.descripcion as valoracion_descripcion')
+            ->join  ('productos', 'productos.id = producto_valoracion.producto_id')
+            ->join  ('valoracion','valoracion.id = producto_valoracion.valoracion_id');
+
+        if ($productoId !== null) {
+            $builder->where('producto_valoracion.producto_id', $productoId);
+        }
+
+        return $builder
+            ->get()
+            ->getResultArray();
+    }
+
     public function valoracionesConProductos()
     {
-        $dataConDescripProductos = $this->valoracionProductoModel->obtenerValoracionesConProductos();        // Lógica para valorar un producto
+        $dataConDescripProductos = $this->obtenerValoracionesConProductos();
         $data = [
             'titulo' => 'Valoraciones de Productos',
             'descripcion' => 'Lista de valoraciones de productos con descripciones',
@@ -43,7 +74,7 @@ class ValoracionProductoController extends BaseController
     public function valorarProducto($productoId)
     {
         // Lógica para valorar un producto
-        $valoracionProducto = $this->valoracionProductoModel->obtenerValoracionesConProductos($productoId);
+        $valoracionProducto = $this->obtenerValoracionesConProductos($productoId);
         $data = [
             'titulo' => 'Valorar Producto',
             'descripcion' => 'Formulario para valorar un producto',
@@ -62,23 +93,56 @@ class ValoracionProductoController extends BaseController
             'valoracion_descripcion' => 'required|min_length[3]',
             'valoracion_valor' => 'required|integer|greater_than[0]|less_than[6]',
         ]);
-
+        // Si la validación falla, redirigir de vuelta con errores
         if (!$this->validate($validation->getRules())) {
             return redirect()->back()->withInput()->with('errors', $validation->getErrors());
         }
 
-        // Registrar la valoración del producto
-        $data = [
-            'producto_id' => $productoId,
+        //el campo 'descripcion' no existe en la tabla 'producto_valoracion',
+        //por lo que se debe registrar la valoración del producto en la tabla 'valoracion'
+        //y luego relacionar la valoración con el producto en la tabla 'producto_valoracion
+        //Se debe usar el modelo ValoracionesModel para registrar la valoración
+        $valoracionesModel = new \App\Models\Valoraciones\ValoracionesModel();
+        $valoracionData = [
             'descripcion' => $this->request->getPost('valoracion_descripcion'),
             'valor' => $this->request->getPost('valoracion_valor'),
             'fecha_creacion' => date('Y-m-d H:i:s'),
+            'fecha_modificacion' => date('Y-m-d H:i:s')];
+        if( $valoracionId = $valoracionesModel->insert($valoracionData)){
+            //aqui es para obtener el ID de la valoración recién insertada
+            //y luego registrar la relación entre la valoración y el producto
+            $valoracionId = $valoracionesModel->insertID();
+        };
+        if (!$valoracionId) {
+            return redirect()
+                ->back()
+                ->withInput()
+                ->with('mensaje', 'Error al registrar la valoración.')
+                ->with('alerta', 'danger');
+        }
+
+        // Registrar la valoración del producto en la tabla 'producto_valoracion'
+        // Asegúrate de que los campos 'valoracion_id' y 'producto_id' existen en la tabla 'producto_valoracion'
+        // y que los valores son correctos
+        $valoracionProductoModel = new ValoracionProductoModel();
+        $valoracionProductoData = [
+            'producto_id' => $productoId,
+            'valoracion_id' => $valoracionId,
+            'fecha_creacion' => date('Y-m-d H:i:s'),
+            'fecha_modificacion' => date('Y-m-d H:i:s')
         ];
 
-        if ($this->valoracionProductoModel->insert($data)) {
-            return redirect()->to('valoraciones-productos' . $productoId)->with('mensaje', 'Valoración registrada correctamente.')->with('alerta', 'success');
+        if ($valoracionProductoId = $valoracionProductoModel->insert($valoracionProductoData)) {
+            return redirect()
+                ->to('productos')
+                ->with('mensaje', 'Valoración registrada correctamente.')
+                ->with('alerta', 'success');
         } else {
-            return redirect()->back()->withInput()->with('mensaje', 'Error al registrar la valoración.')->with('alerta', 'danger');
+            return redirect()
+                ->back()
+                ->withInput()
+                ->with('mensaje', 'Error al registrar la valoración.')
+                ->with('alerta', 'danger');
         }
     }
 }

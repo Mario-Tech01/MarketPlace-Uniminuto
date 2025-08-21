@@ -3,7 +3,7 @@
 
     <?php ?>
     <?php if (!empty($valoracionProducto)): ?>
-    <h4>Valoraciones del producto <?= esc($productoDatos['producto_nombre']) ?></h4>
+    <h4>Valoraciones del producto: <?= esc($productoDatos['producto_nombre']) ?></h4>
     <ul>
         <?php foreach ($valoracionProducto as $valoracion): ?>
             <?php if ($valoracion['producto_id'] == $productoDatos): ?>
