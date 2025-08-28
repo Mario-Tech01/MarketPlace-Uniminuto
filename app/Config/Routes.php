@@ -6,6 +6,7 @@ use App\Controllers\Roles\RolesController;
 use App\Controllers\Valoraciones\ValoracionesController;
 use App\Controllers\ValoracionProducto\ValoracionProductoController;
 use App\Controllers\ProductosController;
+use App\Controllers\CategoriasProductos\CategoriasProductosController;
 use CodeIgniter\Router\RouteCollection;
 
 
