@@ -55,6 +55,9 @@ class ValoracionProductoController extends BaseController
             $builder->where('producto_valoracion.producto_id', $productoId);
         }
 
+        //ordenar por fecha de creación descendente
+        $builder->orderBy('valoracion.fecha_creacion', 'DESC');
+
         return $builder
             ->get()
             ->getResultArray();
@@ -144,5 +147,30 @@ class ValoracionProductoController extends BaseController
                 ->with('mensaje', 'Error al registrar la valoración.')
                 ->with('alerta', 'danger');
         }
+    }
+
+    // Método para mostrar el formulario de edición de una valoración de producto
+    public function editarValoracionProducto($valoracionProductoId)
+    {
+        // Lógica para mostrar el formulario de edición de una valoración de producto
+        $valoracionProducto = $this->valoracionProductoModel->find($valoracionProductoId);
+        if (!$valoracionProducto) {
+            return redirect()
+                ->to('valoraciones-productos')
+                ->with('mensaje', 'Valoración de producto no encontrada.')
+                ->with('alerta', 'danger');
+        }
+
+        // Obtener la valoración asociada
+        $valoracionesModel = new \App\Models\Valoraciones\ValoracionesModel();
+        $valoracion = $valoracionesModel->find($valoracionProducto['valoracion_id']);
+
+        $data = [
+            'titulo' => 'Editar Valoración de Producto',
+            'descripcion' => 'Formulario para editar una valoración de producto',
+            'valoracionProducto' => $valoracionProducto,
+            'valoracion' => $valoracion,
+        ];
+        return view('Valoraciones/ValoracionProductoEditForm', $data);
     }
 }

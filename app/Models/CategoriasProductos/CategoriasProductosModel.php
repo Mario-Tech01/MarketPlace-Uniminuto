@@ -1,10 +1,10 @@
 <?php
 
-namespace App\Models;
+namespace App\Models\CategoriasProductos;
 
 use CodeIgniter\Model;
 
-class Categorias extends Model
+class CategoriasProductosModel extends Model
 {
     protected $table            = 'categorias';
     protected $primaryKey       = 'id';
@@ -12,7 +12,10 @@ class Categorias extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = [];
+    protected $allowedFields    = [ 'id', 
+                                    'nombre',
+                                    'fecha_creacion',
+                                    'fecha_modificacion' ];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;

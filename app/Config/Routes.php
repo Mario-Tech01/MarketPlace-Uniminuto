@@ -41,7 +41,19 @@ $routes->get('eliminar-rol/(:alphanum)', [[RolesController::class, 'eliminar'],'
 $routes->get ('valoraciones-productos', [ValoracionProductoController::class, 'valoracionesConProductos']);
 $routes->get ('valorar-producto/(:alphanum)', [[ValoracionProductoController::class, 'valorarProducto'], '$1']);
 $routes->post('valorar-producto/(:alphanum)', [[ValoracionProductoController::class, 'registrarValoracion'], '$1']);
+$routes->get ('actualizar-valoracion-producto/(:alphanum)', [[ValoracionProductoController::class, 'editarValoracionProducto'], '$1']);
+$routes->post('actualizar-valoracion-producto/(:alphanum)', [[ValoracionProductoController::class, 'actualizarValoracionProducto'], '$1']);
+$routes->get ('eliminar-valoracion-producto/(:alphanum)', [[ValoracionProductoController::class, 'eliminarValoracionProducto'], '$1']);
+
 
 
 // Rutas para el controlador de productos
 $routes->get ('productos', [ProductosController::class, 'index'],);
+
+// Rutas para el controlador de categorias
+$routes->get ('categorias-productos', [CategoriasProductosController::class, 'index']);
+$routes->get ('registrar-categoria-producto', [CategoriasProductosController::class, 'registrarNuevaCategoria']);
+$routes->post('registrar-categoria-producto', [CategoriasProductosController::class, 'crearNuevaCategoria']);
+$routes->get ('editar-categoria-producto/(:alphanum)', [[CategoriasProductosController::class, 'editarCategoriaProducto'],'$1']);
+$routes->post('editar-categoria-producto/(:alphanum)', [[CategoriasProductosController::class, 'actualizarCategoriaProducto'], '$1']);
+$routes->get ('eliminar-categoria-producto/(:alphanum)', [[CategoriasProductosController::class, 'eliminarCategoriaProducto'], '$1']);

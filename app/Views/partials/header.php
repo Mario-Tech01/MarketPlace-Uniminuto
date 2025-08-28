@@ -216,8 +216,7 @@
             <!-- los titulos del nav  -->
             <li class="menu-item hidden"><a href="<?= route_to('usuarios')?>">Usuarios</a></li>
             <li class="menu-item hidden"><a href="<?= route_to('roles')?>">Roles</a></li>
-            <li class="menu-item hidden"><a href="#">Categorias</a></li>
-            <li class="menu-item hidden"><a href="#">Usuarios</a></li>
+            <li class="menu-item hidden"><a href="<?= route_to('categorias-productos')?>">Categorias</a></li>
             <li class="menu-item hidden"><a href="<?= route_to('productos')?>">Productos</a></li>
             <li class="menu-item hidden"><a href="#">Órdenes</a></li>
             <li class="menu-item hidden"><a href="<?= route_to('valoraciones-productos')?>">Valoraciones</a></li>
