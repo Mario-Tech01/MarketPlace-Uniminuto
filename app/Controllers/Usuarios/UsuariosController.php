@@ -60,7 +60,7 @@ class UsuariosController extends BaseController
             'estado' => 'activo', // Estado por defecto
             'fecha_creacion' => Time::now()->toDateTimeString(),
             'fecha_modificacion' => Time::now()->toDateTimeString(),
-            'rol_id' => 35 // Asignar un rol por defecto, puede ser modificado según la lógica de tu aplicación
+            'rol_id' => 1 // Asignar un rol por defecto, puede ser modificado según la lógica de tu aplicación
         ];
         $this->usuariosModel->insert($usuario);
         
