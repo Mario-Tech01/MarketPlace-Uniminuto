@@ -31,6 +31,8 @@ class ValoracionProductoController extends BaseController
             'titulo' => 'Valoraciones de Productos',
             'descripcion' => 'Lista de valoraciones de productos',
             'valoracionProducto' => $valoracionProducto,
+            'alerta' => session('alerta'),
+            'mensaje' => session('mensaje'),
         ];
         
         return view('Valoraciones/ValoracionesDeProductosView', $data);
