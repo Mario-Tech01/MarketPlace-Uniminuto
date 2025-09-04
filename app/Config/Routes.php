@@ -49,6 +49,7 @@ $routes->get ('eliminar-valoracion-producto/(:alphanum)', [[ValoracionProductoCo
 
 // Rutas para el controlador de productos
 $routes->get ('productos', [ProductosController::class, 'index'],);
+$routes->get ('registro-producto', [ProductosController::class, 'registro']);
 
 // Rutas para el controlador de categorias
 $routes->get ('categorias-productos', [CategoriasProductosController::class, 'index']);

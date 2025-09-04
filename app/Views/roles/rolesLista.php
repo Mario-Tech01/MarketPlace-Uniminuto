@@ -4,18 +4,8 @@
     <a class="btn btn-primary" href="<?=route_to('registro-rol') ?>" type="button" name="">Nuevo rol</a>
   </div>
   <br>
-
-  <?php if(isset($mensaje)){?>
-    <div class="alert alert-<?= $alerta ?> alert-dismissible fade show" role="alert">
-      <strong><?= $mensaje ?></strong>
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-  <?php
-    } else {
-      $mensaje = '';
-    } 
-    
-    if(empty($roles)){?>
+  
+  <?php if(empty($roles)){?>
     <h1 class="alert alert-warning" role="alert">
       No hay roles creados.
     </h1>

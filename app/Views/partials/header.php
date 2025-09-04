@@ -227,7 +227,7 @@
 
         <h1><?= isset($titulo) ? $titulo : 'MarketPlace' ?></h1>
         <h2><?= isset($descripcion) ? $descripcion : 'Este es el proyecto estudiantil MarketPlace Uniminuto' ?></h2>
-
+        <?= view('componentes/alertas') ?>
     </div>
 
 </header>

@@ -8,16 +8,21 @@ use App\Database\Migrations\Usuarios;
 use App\Models\Usuarios\UsuariosModel;;
 use CodeIgniter\HTTP\ResponseInterface;
 use CodeIgniter\I18n\Time;
+use Config\Database;
 
 class UsuariosController extends BaseController
 {
     //Instancia del modelo de usuarios
     private $usuariosModel;
 
+    // Instancia de la base de datos
+    protected $db;
+
     // Se define el constructor para cargar el modelo de usuarios
     public function __construct()
     {
         $this->usuariosModel = new UsuariosModel();
+        $this->db = Database::connect();
     }
 
     // Método para mostrar la lista de usuarios
@@ -27,7 +32,9 @@ class UsuariosController extends BaseController
         $data = [
             'titulo' => 'Usuarios',
             'descripcion' => 'Lista de usuarios registrados',
-            'usuarios' => $usuarios
+            'usuarios' => $usuarios,
+            'alerta' => session()->getFlashdata('alerta') ?? '',
+            'mensaje' => session()->getFlashdata('mensaje') ?? ''
         ];
         return view('usuarios/usuariosLista', $data);
     }
@@ -35,12 +42,26 @@ class UsuariosController extends BaseController
     // Método para mostrar el formulario de registro de usuarios
     public function registro()
     {
+        $roles = $this->db->table('roles')->select('*')->get()->getResultArray();
+        if (empty($roles)) {
+            $data = [
+                'titulo' => 'Registro de Rol',
+                'descripcion' => 'Ingreso de datos para el registro de un nuevo rol'
+            ];
+            return view('roles/rolesForm', $data);
+        }
         $data = [
-            'titulo' => 'Registro de Usuario',
-            'descripcion' => 'Ingreso de datos para el registro de un nuevo usuario'
+            'titulo' => 'Registro de Usuarios',
+            'descripcion' => 'Ingreso de datos para el registro de un nuevo usuario',
+            'roles' => $roles,
+            'alerta' => session()->getFlashdata('alerta') ?? 'warning',
+            'mensaje' => session()->getFlashdata('mensaje') ?? 'Cree un rol antes de crear un usuario'
         ];
         return view('usuarios/usuariosForm', $data);
+
     }
+
+    
 
     // Método para crear un nuevo usuario
     public function crear()
@@ -50,6 +71,7 @@ class UsuariosController extends BaseController
         $contrasena = $this->request->getPost('contrasena');
         $telefono = $this->request->getPost('telefono');
         $fechaNacimiento = $this->request->getPost('fecha_nacimiento');
+        $rolId = $this->request->getPost('rol');
 
         $usuario = [
             'nombre_completo' => $nombreCompleto,
@@ -60,7 +82,7 @@ class UsuariosController extends BaseController
             'estado' => 'activo', // Estado por defecto
             'fecha_creacion' => Time::now()->toDateTimeString(),
             'fecha_modificacion' => Time::now()->toDateTimeString(),
-            'rol_id' => 1 // Asignar un rol por defecto, puede ser modificado según la lógica de tu aplicación
+            'rol_id' => $rolId  // Asignar un rol por defecto, puede ser modificado según la lógica de tu aplicación
         ];
         $this->usuariosModel->insert($usuario);
         
