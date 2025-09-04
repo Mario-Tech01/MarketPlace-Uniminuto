@@ -9,6 +9,7 @@ use CodeIgniter\I18n\Time;
 
 class CategoriasProductosController extends BaseController
 {
+    // Instancia del modelo de categorías de productos
     protected $CategoriasProductosModel;
 
     public function __construct()
@@ -18,12 +19,13 @@ class CategoriasProductosController extends BaseController
 
     public function index()
     {
-        //
         $categoriasProductos = $this->CategoriasProductosModel->select('*')->findAll();
         $data = [
             'titulo' => 'Categorías de Productos',
             'descripcion' => 'Lista de categorías de productos',
             'categorias' => $categoriasProductos,
+            'alerta' => session()->getFlashdata('alerta') ?? '',
+            'mensaje' => session()->getFlashdata('mensaje') ?? ''
         ];
 
         return view('CategoriasProductos/categoriasProductosView', $data);
@@ -32,6 +34,7 @@ class CategoriasProductosController extends BaseController
     // Metodo para mostrar el formulario de registro de una nueva categoría de producto
     public function registrarNuevaCategoria()
     {
+
         $data = [
             'titulo' => 'Registrar Nueva Categoría',
             'descripcion' => 'Formulario para registrar una nueva categoría de producto',

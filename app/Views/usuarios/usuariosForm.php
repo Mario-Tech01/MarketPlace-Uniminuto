@@ -31,6 +31,22 @@
       <input type="password" class="form-control" name="contrasena" aria-describedby="basic-addon3">
     </div>
 
+    <label for="basic-url" class="form-label">Rol</label>
+    <div class="input-group mb-3">
+      <span class="input-group-text" id="basic-addon3">[A-a-#-1]</span>
+      <!-- el select viene con los ID de los roles -->
+      <select name="rol" class="form-select" aria-label="Default select example">
+        <!--  -->
+        <?php
+          foreach ($roles as $rol) {?>
+            <option value="<?= $rol['id'];?>"><?= $rol['nombre'];?></option>
+        <?php
+          }
+        ?>
+      </select>
+      
+    </div>
+
 
     <div class="input-group mb-3">
       <button type="submit" class="btn btn-outline-success">Registrarse</button>

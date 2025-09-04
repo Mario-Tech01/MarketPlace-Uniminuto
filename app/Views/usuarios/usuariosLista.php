@@ -4,17 +4,7 @@
     <a class="btn btn-primary" href="<?=route_to('registro-usuario') ?>" type="button" name="">Nuevo usuario</a>
   </div>
   <br>
-
-   <?php if(isset($mensaje)){?>
-    <div class="alert alert-<?= $alerta ?> alert-dismissible fade show" role="alert">
-      <strong><?= $mensaje ?></strong>
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
   <?php
-    } else {
-      $mensaje = '';
-    } 
-    
     if(empty($usuarios)){?>
     <h1 class="alert alert-warning" role="alert">
       No hay usuarios creados.
@@ -39,12 +29,14 @@
       </tr>
     </thead>
   <?php
+      $count = 0;
       foreach($usuarios as $usuario) {
+        $count++;
   ?>
       <tbody>
           <tr>
-              <th scope="row">1</th>
-              <td><?= $usuario['nombre_completo']?></td>
+              <th scope="row"><?= $count?></th>
+              <td><?= $usuario['nombre_completo']?>1</td>
               <td><?= $usuario['correo']?></td>
               <td>*******</td>
               <td><?= $usuario['telefono']?></td>
