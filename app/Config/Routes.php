@@ -50,6 +50,7 @@ $routes->get ('eliminar-valoracion-producto/(:alphanum)', [[ValoracionProductoCo
 // Rutas para el controlador de productos
 $routes->get ('productos', [ProductosController::class, 'index'],);
 $routes->get ('registro-producto', [ProductosController::class, 'registro']);
+$routes->get ('crear-producto', [ProductosController::class, 'crear']); // ultima ruta creada en local para la rama Mario Avila
 
 // Rutas para el controlador de categorias
 $routes->get ('categorias-productos', [CategoriasProductosController::class, 'index']);
