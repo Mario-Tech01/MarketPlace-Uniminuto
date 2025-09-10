@@ -40,7 +40,7 @@ class ProductosController extends BaseController
 
     // Método para mostrar el formulario de registro de productos
     public function registro(){
-        $categorias = $this->db->table('categorias_productos')->select('*')->get()->getResultArray();
+        $categorias = $this->db->table('categorias')->select('*')->get()->getResultArray();
         if(empty($categorias)){
             $data = [
                 'titulo' => 'Registro de Categoría de Producto',

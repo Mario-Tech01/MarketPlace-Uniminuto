@@ -12,7 +12,7 @@ class ProductosModel extends Model
     protected $returnType       = 'array';
     protected $useSoftDeletes   = false;
     protected $protectFields    = true;
-    protected $allowedFields    = ['id', 'nombre', 'descripcion', 'precio_venta', 'categoria_id', 'u_id', 'fecha_creacion', 'fecha_actualizacion'];
+    protected $allowedFields    = ['id', 'nombre', 'descripcion', 'precio_venta', 'categoria_id', 'u_id', 'fecha_creacion', 'fecha_actualizacion', 'imagen'];
 
     protected bool $allowEmptyInserts = false;
     protected bool $updateOnlyChanged = true;

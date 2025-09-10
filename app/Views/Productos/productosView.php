@@ -33,6 +33,7 @@
           <th scope="col">Fecha Creación</th>
           <th scope="col">Fecha Actualización</th>
           <th scope="col">Acciones</th>
+          <th scope="col">Foto</th>
         </tr>
       </thead>
 
@@ -53,6 +54,12 @@
                 <a class="btn btn-danger" href="eliminar-producto/<?= $producto['id'] ?>" type="button" name="">Eliminar</a>
                 
             </td>
+            <td>
+              <?php if (!empty($producto['imagen'])) { ?>
+                <img src="<?= base_url('uploads/' . $producto['imagen']) ?>" alt="Foto del producto" width="100">
+              <?php } else { ?>
+                No hay foto
+              <?php } ?>
           </tr>
         </tbody>
       <?php } ?>    

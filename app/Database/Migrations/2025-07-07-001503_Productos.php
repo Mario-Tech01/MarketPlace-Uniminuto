@@ -14,6 +14,7 @@ class Productos extends Migration // Migración # 6 Tabla Productos
             'nombre' =>             ['type' => 'varchar', 'constraint' => 255,'null' => true], 
             'descripcion' =>        ['type' => 'text', 'null' => true],
             'precio_venta' =>       ['type' => 'float', 'null' => true], // precio del producto
+            'imagen' =>             ['type' => 'varchar', 'constraint' => 255, 'null' => true], // ruta de la imagen del producto
             'fecha_creacion' =>     ['type' => 'datetime', 'null' => true],
             'fecha_modificacion' => ['type' => 'datetime', 'null' => true],
             'usuario_id' =>         ['type' => 'int', 'constraint' => 255, 'unsigned' => true, 'null' => true], // llave foránea para relacionar con la tabla usuarios

@@ -1,0 +1,14 @@
+->En codeignater, En tu archivo application/config/config.php agrega:
+
+    $config['upload_path'] = FCPATH . 'uploads/productos/';
+    Así CodeIgniter siempre sabrá dónde guardar las imágenes, sin importar si corres en Windows o Linux.
+
+->Se creó la carpeta para contener los archivos subidos "Uploads"
+
+->La carpeta Uploads debe ir dentro de public para que CodeIgnater la lea sin problemas
+
+->Se creó el controlador de Uploads para facilitar su manejo
+
+->La base de datos se le agregó la columna con la direccion de la imagen y esta debe
+    contener la direccion de la ruta desde la subcarpeta, pues para este proyecto ya se especifica base_url de la siguiente manera:
+    <img src="<?= base_url('uploads/' . $producto['imagen']) ?>" alt="Foto del producto" width="100">

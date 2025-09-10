@@ -133,7 +133,10 @@ class App extends BaseConfig
      * @see https://www.php.net/manual/en/timezones.php for list of timezones
      *      supported by PHP.
      */
-    public string $appTimezone = 'UTC';
+    public string $appTimezone = 'America/Bogota'; /* Se decide la zona horaria a Colombia, se coloca Bogota porque 
+                                                    es buena práctica usar una ciudad en lugar de un país o una region
+                                                    horaria genérica; de esta manera se evita problemas con el horario 
+                                                    de verano y otros cambios que se puedan presentar en la zona horaria.*/
 
     /**
      * --------------------------------------------------------------------------
