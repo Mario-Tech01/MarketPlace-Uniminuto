@@ -22,6 +22,19 @@ class ProductosController extends BaseController
         $this->db = Database::connect();
     }
     
+    public function obtenerProductosDesdeModelo()
+    {
+        $productos = $this->productosModel->select('*')->findAll();
+        
+        $data=[
+            'titulo' => 'Productos',
+            'descripcion' => 'Lista de productos registrados',
+            'productos'=> $productos,
+            'alerta' => session()->getFlashdata('alerta') ?? '',
+            'mensaje' => session()->getFlashdata('mensaje') ?? ''
+        ];
+        return ( $data );
+    }
     
     public function index()
     {
@@ -57,5 +70,12 @@ class ProductosController extends BaseController
         ];
         return view('Productos/productosForm', $data);
 
+    }
+
+    public function cargarTienda(){
+        $data = $this->obtenerProductosDesdeModelo();
+        $data['titulo'] = 'Tienda Online';
+        $data['descripcion'] = 'Bienvenido a nuestra tienda de marketplace';
+        return view('storeView', $data);
     }
 }

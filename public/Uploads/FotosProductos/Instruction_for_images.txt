@@ -12,3 +12,6 @@
 ->La base de datos se le agregó la columna con la direccion de la imagen y esta debe
     contener la direccion de la ruta desde la subcarpeta, pues para este proyecto ya se especifica base_url de la siguiente manera:
     <img src="<?= base_url('uploads/' . $producto['imagen']) ?>" alt="Foto del producto" width="100">
+
+->Los productos deben crearse con una imagen cargada, de lo contrario codeignater va a arrojar un error:
+    CodeIgniter\HTTP\SiteURI::stringifyRelativePath(): Return value must be of type string, null returned

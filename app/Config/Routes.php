@@ -11,10 +11,10 @@ use CodeIgniter\Router\RouteCollection;
 
 
 //$routes->get('/', 'Home::index');
-//$routes->get('usuarios', [UsuariosController::class, 'index']);
 
+//$routes->get('/',[Home::class, 'index'], ['as' => 'home']);
 
-$routes->get('/',[Home::class, 'index'], ['as' => 'home']);
+$routes->get('/', [ProductosController::class, 'cargarTienda']);
 
 
 // Rutas para el controlador de usuarios
@@ -52,6 +52,7 @@ $routes->get ('productos', [ProductosController::class, 'index'],);
 $routes->get ('registro-producto', [ProductosController::class, 'registro']);
 $routes->get ('crear-producto', [ProductosController::class, 'crear']); // ultima ruta creada en local para la rama Mario Avila
 $routes->post('crear-producto', [ProductosController::class, 'guardarProducto']);//segunda prueba 
+$routes->get ('store-view', [ProductosController::class, 'cargarTienda']);
 
 // Rutas para el controlador de categorias
 $routes->get ('categorias-productos', [CategoriasProductosController::class, 'index']);
