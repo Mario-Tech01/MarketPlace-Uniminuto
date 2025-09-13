@@ -38,15 +38,7 @@ class ProductosController extends BaseController
     
     public function index()
     {
-        $productos = $this->productosModel->select('*')->findAll();
-        
-        $data=[
-            'titulo' => 'Productos',
-            'descripcion' => 'Lista de productos registrados',
-            'productos'=> $productos,
-            'alerta' => session()->getFlashdata('alerta') ?? '',
-            'mensaje' => session()->getFlashdata('mensaje') ?? ''
-        ];
+        $data = $this->obtenerProductosDesdeModelo();
 
         return view('Productos/productosView', $data);
     }

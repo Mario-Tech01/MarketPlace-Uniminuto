@@ -6,15 +6,7 @@
   </div>
   <br>
 
-  <?php if (isset($mensaje)) { ?>
-    <div class="alert alert-<?= $alerta ?> alert-dismissible fade show" role="alert">
-      <strong><?= $mensaje ?></strong>
-      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
-    </div>
-  <?php } else {
-    $mensaje = '';
-  } ?>
-
+ 
   <?php if (empty($productos)) { ?>
     <h1 class="alert alert-warning" role="alert">
       No hay productos creados.
