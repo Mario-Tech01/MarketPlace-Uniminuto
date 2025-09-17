@@ -1,6 +1,5 @@
 <?= view('partials/header'); ?>
-
-<section class="border-right-2 border-left-2">
+<section class=" border-right-2 border-left-2 ">
   <div class="d-grid gap-2 col-6 mx-auto">
     <a class="btn btn-primary" href="<?= route_to('registro-producto') ?>" type="button" name="">Nuevo producto</a>
   </div>
@@ -57,7 +56,7 @@
       <?php } ?>    
     </table>
   <?php } ?>    
-</section>  
+</section>
 <?= view('partials/footer'); ?>
 </body>
 </html>
