@@ -1,7 +1,7 @@
 <?= view('partials/header'); ?>
 <section class=" border-right-2 border-left-2 ">
   <div class="d-grid gap-2 col-6 mx-auto">
-    <a class="btn btn-primary" href="<?= route_to('registro-producto') ?>" type="button" name="">Nuevo producto</a>
+    <a class="btn btn-primary" href="<?= route_to('registrar-producto') ?>" type="button" name="">Nuevo producto</a>
   </div>
   <br>
 

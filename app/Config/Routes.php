@@ -5,7 +5,6 @@ use App\Controllers\Usuarios\UsuariosController;
 use App\Controllers\Roles\RolesController;
 use App\Controllers\Valoraciones\ValoracionesController;
 use App\Controllers\ValoracionProducto\ValoracionProductoController;
-//use App\Controllers\ProductosController;
 use App\Controllers\Productos\ProductosController;
 use App\Controllers\CategoriasProductos\CategoriasProductosController;
 use CodeIgniter\Router\RouteCollection;
@@ -50,9 +49,11 @@ $routes->get ('eliminar-valoracion-producto/(:alphanum)', [[ValoracionProductoCo
 
 // Rutas para el controlador de productos
 $routes->get ('productos', [ProductosController::class, 'index']);
-$routes->get ('registro-producto', [ProductosController::class, 'registro']);
-$routes->get ('crear-producto', [ProductosController::class, 'crear']); // ultima ruta creada en local para la rama Mario Avila
-$routes->post('crear-producto', [ProductosController::class, 'guardarProducto']);//segunda prueba 
+$routes->get ('registrar-producto', [ProductosController::class, 'nuevoProducto']);
+$routes->post('registrar-producto', [ProductosController::class, 'crearNuevoProducto']);
+$routes->get ('editar-producto/(:alphanum)', [[ProductosController::class, 'editarProducto'], '$1']);
+$routes->post('editar-producto/(:alphanum)', [[ProductosController::class, 'actualizarProducto'], '$1']);
+$routes->get ('eliminar-producto/(:alphanum)', [[ProductosController::class, 'eliminarProducto'], '$1']);
 $routes->get ('store-view', [ProductosController::class, 'cargarTienda']);
 
 // Rutas para el controlador de categorias

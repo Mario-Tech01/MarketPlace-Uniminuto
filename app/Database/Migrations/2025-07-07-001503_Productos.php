@@ -19,6 +19,7 @@ class Productos extends Migration // Migración # 6 Tabla Productos
             'fecha_modificacion' => ['type' => 'datetime', 'null' => true],
             'usuario_id' =>         ['type' => 'int', 'constraint' => 255, 'unsigned' => true, 'null' => true], // llave foránea para relacionar con la tabla usuarios
             'categoria_id' =>       ['type' => 'int', 'constraint' => 255, 'unsigned' => true, 'null' => true], // llave foránea para relacionar con la tabla categorias
+            'estado' =>             ['type' => 'enum', 'constraint' => ['activo', 'inactivo'], 'default' => 'activo', 'null' => false], // estado del producto
         ]);
         $this->forge->addKey('id', true);
         //$this->forge->addForeignKey('usuario_id', 'usuarios', 'id', 'CASCADE', 'SET NULL');  
